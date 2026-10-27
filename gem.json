@@ -1,0 +1,30 @@
+[
+  { "id": "gem_ruby", "name": "Ruby (ルビー)", "r": 199, "g": 0, "b": 103, "hex": "#C70067", "basePrice": 3000, "rarity": "Epic" },
+  { "id": "gem_sapphire", "name": "Sapphire (サファイア)", "r": 0, "g": 84, "b": 166, "hex": "#0054A6", "basePrice": 3000, "rarity": "Epic" },
+  { "id": "gem_emerald", "name": "Emerald (エメラルド)", "r": 0, "g": 169, "b": 104, "hex": "#00A968", "basePrice": 2800, "rarity": "Epic" },
+  { "id": "gem_garnet", "name": "Garnet (ガーネット)", "r": 130, "g": 41, "b": 59, "hex": "#82293B", "basePrice": 1200, "rarity": "Rare" },
+  { "id": "gem_amethyst", "name": "Amethyst (アメジスト)", "r": 143, "g": 101, "b": 175, "hex": "#8F65AF", "basePrice": 1500, "rarity": "Rare" },
+  { "id": "gem_turquoise", "name": "Turquoise (ターコイズ)", "r": 0, "g": 175, "b": 204, "hex": "#00AFCC", "basePrice": 800, "rarity": "Common" },
+  { "id": "gem_topaz", "name": "Topaz (トパーズ)", "r": 233, "g": 188, "b": 0, "hex": "#E9BC00", "basePrice": 1400, "rarity": "Rare" },
+  { "id": "gem_malachite", "name": "Malachite (マラカイト)", "r": 0, "g": 152, "b": 84, "hex": "#009854", "basePrice": 900, "rarity": "Common" },
+  { "id": "gem_aquamarine", "name": "Aquamarine (アクアマリン)", "r": 103, "g": 181, "b": 183, "hex": "#67B5B7", "basePrice": 1600, "rarity": "Rare" },
+  { "id": "gem_lapis_lazuli", "name": "Lapis Lazuli (ラピスラズリ)", "r": 15, "g": 35, "b": 80, "hex": "#0F2350", "basePrice": 1000, "rarity": "Rare" },
+  
+  { "id": "gem_ruri", "name": "Ruri (瑠璃)", "r": 30, "g": 80, "b": 162, "hex": "#1E50A2", "basePrice": 2000, "rarity": "Epic" },
+  { "id": "gem_hisui", "name": "Hisui (翡翠)", "r": 56, "g": 180, "b": 139, "hex": "#38B48B", "basePrice": 1800, "rarity": "Epic" },
+  { "id": "gem_sango", "name": "Sango (珊瑚)", "r": 245, "g": 177, "b": 170, "hex": "#F5B1AA", "basePrice": 700, "rarity": "Common" },
+  { "id": "gem_kohaku", "name": "Kohaku (琥珀)", "r": 191, "g": 120, "b": 58, "hex": "#BF783A", "basePrice": 1100, "rarity": "Rare" },
+  { "id": "gem_shinju", "name": "Shinju (真珠)", "r": 244, "g": 244, "b": 244, "hex": "#F4F4F4", "basePrice": 1300, "rarity": "Rare" },
+  { "id": "gem_seiji", "name": "Celadon (青磁)", "r": 126, "g": 190, "b": 165, "hex": "#7EBEA5", "basePrice": 600, "rarity": "Common" },
+  
+  { "id": "metal_gold", "name": "Gold (純金)", "r": 255, "g": 215, "b": 0, "hex": "#FFD700", "basePrice": 2500, "rarity": "Epic" },
+  { "id": "metal_silver", "name": "Silver (純銀)", "r": 192, "g": 192, "b": 192, "hex": "#C0C0C0", "basePrice": 1000, "rarity": "Rare" },
+  
+  { "id": "fict_ferrisite", "name": "Ferrisite (フェリス石)", "r": 255, "g": 105, "b": 180, "hex": "#FF69B4", "basePrice": 4500, "rarity": "Legendary" },
+  { "id": "fict_loopium", "name": "Loopium (ルーピー鉱)", "r": 152, "g": 251, "b": 152, "hex": "#98FB98", "basePrice": 4200, "rarity": "Legendary" },
+  { "id": "fict_zos_ruby", "name": "Zos Ruby (ゾスの紅玉)", "r": 110, "g": 0, "b": 18, "hex": "#6E0012", "basePrice": 6666, "rarity": "Legendary" },
+  { "id": "fict_monas_quartz", "name": "Monas Quartz (モナスの水晶)", "r": 218, "g": 165, "b": 32, "hex": "#DAA520", "basePrice": 5555, "rarity": "Legendary" },
+  { "id": "fict_telltale_heart", "name": "Tell-Tale Heart (脈打つ心臓石)", "r": 139, "g": 0, "b": 0, "hex": "#8B0000", "basePrice": 7777, "rarity": "Legendary" },
+  { "id": "fict_aetherium", "name": "Aetherium (エーテリウム)", "r": 224, "g": 255, "b": 255, "hex": "#E0FFFF", "basePrice": 5000, "rarity": "Legendary" },
+  { "id": "fict_void_crystal", "name": "Void Crystal (虚無の結晶)", "r": 25, "g": 25, "b": 112, "hex": "#191970", "basePrice": 8888, "rarity": "Legendary" }
+]
