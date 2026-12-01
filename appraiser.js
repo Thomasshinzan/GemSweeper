@@ -1,5 +1,6 @@
 const RARITY_RATE = {
   "Common": 1.0,
+  "Uncommon": 1.25,
   "Rare": 1.5,
   "Epic": 2.0,
   "Legendary": 3.0
@@ -11,7 +12,7 @@ export class Appraiser {
     this.threshold = 20; 
   }
 
-  async loadGemData(jsonPath = 'Gem.json') {
+  async loadGemData(jsonPath = 'gem.json') {
     const response = await fetch(jsonPath);
     this.gemData = await response.json();
     console.log("宝石マスターデータ読み込み完了");

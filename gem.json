@@ -1,30 +1,1412 @@
 [
-  { "id": "gem_ruby", "name": "Ruby (ルビー)", "r": 199, "g": 0, "b": 103, "hex": "#C70067", "basePrice": 3000, "rarity": "Epic" },
-  { "id": "gem_sapphire", "name": "Sapphire (サファイア)", "r": 0, "g": 84, "b": 166, "hex": "#0054A6", "basePrice": 3000, "rarity": "Epic" },
-  { "id": "gem_emerald", "name": "Emerald (エメラルド)", "r": 0, "g": 169, "b": 104, "hex": "#00A968", "basePrice": 2800, "rarity": "Epic" },
-  { "id": "gem_garnet", "name": "Garnet (ガーネット)", "r": 130, "g": 41, "b": 59, "hex": "#82293B", "basePrice": 1200, "rarity": "Rare" },
-  { "id": "gem_amethyst", "name": "Amethyst (アメジスト)", "r": 143, "g": 101, "b": 175, "hex": "#8F65AF", "basePrice": 1500, "rarity": "Rare" },
-  { "id": "gem_turquoise", "name": "Turquoise (ターコイズ)", "r": 0, "g": 175, "b": 204, "hex": "#00AFCC", "basePrice": 800, "rarity": "Common" },
-  { "id": "gem_topaz", "name": "Topaz (トパーズ)", "r": 233, "g": 188, "b": 0, "hex": "#E9BC00", "basePrice": 1400, "rarity": "Rare" },
-  { "id": "gem_malachite", "name": "Malachite (マラカイト)", "r": 0, "g": 152, "b": 84, "hex": "#009854", "basePrice": 900, "rarity": "Common" },
-  { "id": "gem_aquamarine", "name": "Aquamarine (アクアマリン)", "r": 103, "g": 181, "b": 183, "hex": "#67B5B7", "basePrice": 1600, "rarity": "Rare" },
-  { "id": "gem_lapis_lazuli", "name": "Lapis Lazuli (ラピスラズリ)", "r": 15, "g": 35, "b": 80, "hex": "#0F2350", "basePrice": 1000, "rarity": "Rare" },
-  
-  { "id": "gem_ruri", "name": "Ruri (瑠璃)", "r": 30, "g": 80, "b": 162, "hex": "#1E50A2", "basePrice": 2000, "rarity": "Epic" },
-  { "id": "gem_hisui", "name": "Hisui (翡翠)", "r": 56, "g": 180, "b": 139, "hex": "#38B48B", "basePrice": 1800, "rarity": "Epic" },
-  { "id": "gem_sango", "name": "Sango (珊瑚)", "r": 245, "g": 177, "b": 170, "hex": "#F5B1AA", "basePrice": 700, "rarity": "Common" },
-  { "id": "gem_kohaku", "name": "Kohaku (琥珀)", "r": 191, "g": 120, "b": 58, "hex": "#BF783A", "basePrice": 1100, "rarity": "Rare" },
-  { "id": "gem_shinju", "name": "Shinju (真珠)", "r": 244, "g": 244, "b": 244, "hex": "#F4F4F4", "basePrice": 1300, "rarity": "Rare" },
-  { "id": "gem_seiji", "name": "Celadon (青磁)", "r": 126, "g": 190, "b": 165, "hex": "#7EBEA5", "basePrice": 600, "rarity": "Common" },
-  
-  { "id": "metal_gold", "name": "Gold (純金)", "r": 255, "g": 215, "b": 0, "hex": "#FFD700", "basePrice": 2500, "rarity": "Epic" },
-  { "id": "metal_silver", "name": "Silver (純銀)", "r": 192, "g": 192, "b": 192, "hex": "#C0C0C0", "basePrice": 1000, "rarity": "Rare" },
-  
-  { "id": "fict_ferrisite", "name": "Ferrisite (フェリス石)", "r": 255, "g": 105, "b": 180, "hex": "#FF69B4", "basePrice": 4500, "rarity": "Legendary" },
-  { "id": "fict_loopium", "name": "Loopium (ルーピー鉱)", "r": 152, "g": 251, "b": 152, "hex": "#98FB98", "basePrice": 4200, "rarity": "Legendary" },
-  { "id": "fict_zos_ruby", "name": "Zos Ruby (ゾスの紅玉)", "r": 110, "g": 0, "b": 18, "hex": "#6E0012", "basePrice": 6666, "rarity": "Legendary" },
-  { "id": "fict_monas_quartz", "name": "Monas Quartz (モナスの水晶)", "r": 218, "g": 165, "b": 32, "hex": "#DAA520", "basePrice": 5555, "rarity": "Legendary" },
-  { "id": "fict_telltale_heart", "name": "Tell-Tale Heart (脈打つ心臓石)", "r": 139, "g": 0, "b": 0, "hex": "#8B0000", "basePrice": 7777, "rarity": "Legendary" },
-  { "id": "fict_aetherium", "name": "Aetherium (エーテリウム)", "r": 224, "g": 255, "b": 255, "hex": "#E0FFFF", "basePrice": 5000, "rarity": "Legendary" },
-  { "id": "fict_void_crystal", "name": "Void Crystal (虚無の結晶)", "r": 25, "g": 25, "b": 112, "hex": "#191970", "basePrice": 8888, "rarity": "Legendary" }
+  {
+    "id": "ghostwhite",
+    "name": "アナベル・リー (Annabel Lee)",
+    "r": 248,
+    "g": 248,
+    "b": 255,
+    "hex": "#f8f8ff",
+    "basePrice": 8410,
+    "rarity": "Legendary"
+  },
+  {
+    "id": "antiquewhite",
+    "name": "リジイア (Ligeia)",
+    "r": 250,
+    "g": 235,
+    "b": 215,
+    "hex": "#faebd7",
+    "basePrice": 7540,
+    "rarity": "Legendary"
+  },
+  {
+    "id": "oldlace",
+    "name": "マデライン (Madeline)",
+    "r": 253,
+    "g": 245,
+    "b": 230,
+    "hex": "#fdf5e6",
+    "basePrice": 6860,
+    "rarity": "Legendary"
+  },
+  {
+    "id": "snow",
+    "name": "スノーフェアリー (Snow Fairy)",
+    "r": 255,
+    "g": 250,
+    "b": 250,
+    "hex": "#fffafa",
+    "basePrice": 2600,
+    "rarity": "Epic"
+  },
+  {
+    "id": "violet",
+    "name": "ミスバイオレット (Miss Violet)",
+    "r": 238,
+    "g": 130,
+    "b": 238,
+    "hex": "#ee82ee",
+    "basePrice": 3200,
+    "rarity": "Epic"
+  },
+  {
+    "id": "slategray",
+    "name": "ナトゥラズエッグ (Natura's Egg)",
+    "r": 112,
+    "g": 128,
+    "b": 144,
+    "hex": "#708090",
+    "basePrice": 3080,
+    "rarity": "Epic"
+  },
+  {
+    "id": "crimson",
+    "name": "深紅の王冠 (Crimson Crown)",
+    "r": 220,
+    "g": 20,
+    "b": 60,
+    "hex": "#dc143c",
+    "basePrice": 2790,
+    "rarity": "Epic"
+  },
+  {
+    "id": "seagreen",
+    "name": "ネレイダイト (Nereidite)",
+    "r": 46,
+    "g": 139,
+    "b": 87,
+    "hex": "#2e8b57",
+    "basePrice": 2630,
+    "rarity": "Epic"
+  },
+  {
+    "id": "darkslategray",
+    "name": "アースエンジェルストーン (Earth Angel Stone)",
+    "r": 47,
+    "g": 79,
+    "b": 79,
+    "hex": "#2f4f4f",
+    "basePrice": 2580,
+    "rarity": "Epic"
+  },
+  {
+    "id": "lavenderblush",
+    "name": "乙女の頬紅 (Maiden's Blush)",
+    "r": 255,
+    "g": 240,
+    "b": 245,
+    "hex": "#fff0f5",
+    "basePrice": 2380,
+    "rarity": "Epic"
+  },
+  {
+    "id": "mistyrose",
+    "name": "告げ口心臓石 (Tell-Tale Heart)",
+    "r": 255,
+    "g": 228,
+    "b": 225,
+    "hex": "#ffe4e1",
+    "basePrice": 1230,
+    "rarity": "Rare"
+  },
+  {
+    "id": "mediumblue",
+    "name": "虚無の結晶 (Void Crystal)",
+    "r": 0,
+    "g": 0,
+    "b": 205,
+    "hex": "#0000cd",
+    "basePrice": 1180,
+    "rarity": "Rare"
+  },
+  {
+    "id": "firebrick",
+    "name": "獄炎の紅玉 (Hellfire Ruby)",
+    "r": 178,
+    "g": 34,
+    "b": 34,
+    "hex": "#b22222",
+    "basePrice": 1170,
+    "rarity": "Rare"
+  },
+  {
+    "id": "black",
+    "name": "ブラックダイヤモンド (Black Diamond)",
+    "r": 0,
+    "g": 0,
+    "b": 0,
+    "hex": "#000000",
+    "basePrice": 1100,
+    "rarity": "Rare"
+  },
+  {
+    "id": "honeydew",
+    "name": "蜜琥珀 (Honey Amber)",
+    "r": 240,
+    "g": 255,
+    "b": 240,
+    "hex": "#f0fff0",
+    "basePrice": 1180,
+    "rarity": "Rare"
+  },
+  {
+    "id": "dim_gray",
+    "name": "黄昏石 (Dusk Stone)",
+    "r": 105,
+    "g": 105,
+    "b": 105,
+    "hex": "#696969",
+    "basePrice": 1700,
+    "rarity": "Rare"
+  },
+  {
+    "id": "darkviolet",
+    "name": "ヴァンパイアストーン (Vampire stone)",
+    "r": 148,
+    "g": 0,
+    "b": 211,
+    "hex": "#9400d3",
+    "basePrice": 1400,
+    "rarity": "Rare"
+  },
+  {
+    "id": "darkred",
+    "name": "ゾスの紅玉 (Zos Ruby)",
+    "r": 139,
+    "g": 0,
+    "b": 0,
+    "hex": "#8b0000",
+    "basePrice": 1350,
+    "rarity": "Rare"
+  },
+  {
+    "id": "lawngreen",
+    "name": "フォーエバーヤング (Forever Young)",
+    "r": 124,
+    "g": 252,
+    "b": 0,
+    "hex": "#7cfc00",
+    "basePrice": 1320,
+    "rarity": "Rare"
+  },
+  {
+    "id": "mediumslateblue",
+    "name": "魔力結晶 (Mana Crystal)",
+    "r": 123,
+    "g": 104,
+    "b": 238,
+    "hex": "#7b68ee",
+    "basePrice": 1350,
+    "rarity": "Rare"
+  },
+  {
+    "id": "indianred",
+    "name": "インディアンルビー (Indian Ruby)",
+    "r": 205,
+    "g": 92,
+    "b": 92,
+    "hex": "#cd5c5c",
+    "basePrice": 1070,
+    "rarity": "Uncommon"
+  },
+  {
+    "id": "lightsteelblue",
+    "name": "ブルーサンストーン (Blue Sunstone)",
+    "r": 176,
+    "g": 196,
+    "b": 222,
+    "hex": "#b0c4de",
+    "basePrice": 870,
+    "rarity": "Uncommon"
+  },
+  {
+    "id": "mediumvioletred",
+    "name": "ロードライトガーネット (Rhodolite Garnet)",
+    "r": 199,
+    "g": 21,
+    "b": 133,
+    "hex": "#c71585",
+    "basePrice": 1140,
+    "rarity": "Uncommon"
+  },
+  {
+    "id": "deeppink",
+    "name": "ピンクサファイア (Pink Sapphire)",
+    "r": 255,
+    "g": 20,
+    "b": 147,
+    "hex": "#ff1493",
+    "basePrice": 910,
+    "rarity": "Uncommon"
+  },
+  {
+    "id": "black_onyx",
+    "name": "黒瑪瑙 (Black Onyx)",
+    "r": 44,
+    "g": 40,
+    "b": 44,
+    "hex": "#2C282C",
+    "basePrice": 940,
+    "rarity": "Uncommon"
+  },
+  {
+    "id": "cornflowerblue",
+    "name": "コーンフラワーブルーサファイア (Cornflower Blue Sapphire)",
+    "r": 100,
+    "g": 149,
+    "b": 237,
+    "hex": "#6495ed",
+    "basePrice": 1110,
+    "rarity": "Uncommon"
+  },
+  {
+    "id": "darkorchid",
+    "name": "スギライト (Sugilite)",
+    "r": 153,
+    "g": 50,
+    "b": 204,
+    "hex": "#9932cc",
+    "basePrice": 1250,
+    "rarity": "Uncommon"
+  },
+  {
+    "id": "lightblue",
+    "name": "アンジェライト (Angelite)",
+    "r": 173,
+    "g": 216,
+    "b": 230,
+    "hex": "#add8e6",
+    "basePrice": 1200,
+    "rarity": "Uncommon"
+  },
+  {
+    "id": "whitesmoke",
+    "name": "ファントムクォーツ (Phantom Quartz)",
+    "r": 245,
+    "g": 245,
+    "b": 245,
+    "hex": "#f5f5f5",
+    "basePrice": 1070,
+    "rarity": "Uncommon"
+  },
+  {
+    "id": "mediumorchid",
+    "name": "チャロアイト (Charoite)",
+    "r": 186,
+    "g": 85,
+    "b": 211,
+    "hex": "#ba55d3",
+    "basePrice": 1070,
+    "rarity": "Uncommon"
+  },
+  {
+    "id": "greenyellow",
+    "name": "デマントイドガーネット (Demantoid Garnet)",
+    "r": 173,
+    "g": 255,
+    "b": 47,
+    "hex": "#adff2f",
+    "basePrice": 930,
+    "rarity": "Uncommon"
+  },
+  {
+    "id": "aquamarine",
+    "name": "サンタマリア・アクアマリン (Santa Maria Aquamarine)",
+    "r": 127,
+    "g": 255,
+    "b": 212,
+    "hex": "#7fffd4",
+    "basePrice": 1150,
+    "rarity": "Uncommon"
+  },
+  {
+    "id": "blueviolet",
+    "name": "ターフェアイト (Taaffeite)",
+    "r": 138,
+    "g": 43,
+    "b": 226,
+    "hex": "#8a2be2",
+    "basePrice": 1180,
+    "rarity": "Uncommon"
+  },
+  {
+    "id": "palegoldenrod",
+    "name": "キャッツアイ (Cat's Eye)",
+    "r": 238,
+    "g": 232,
+    "b": 170,
+    "hex": "#eee8aa",
+    "basePrice": 1170,
+    "rarity": "Uncommon"
+  },
+  {
+    "id": "papayawhip",
+    "name": "インペリアルトパーズ (Imperial Topaz)",
+    "r": 255,
+    "g": 239,
+    "b": 213,
+    "hex": "#ffefd5",
+    "basePrice": 1050,
+    "rarity": "Uncommon"
+  },
+  {
+    "id": "royalblue",
+    "name": "ベニトアイト (Benitoite)",
+    "r": 65,
+    "g": 105,
+    "b": 225,
+    "hex": "#4169e1",
+    "basePrice": 1020,
+    "rarity": "Uncommon"
+  },
+  {
+    "id": "yellow",
+    "name": "クリソベリル (Chrysoberyl)",
+    "r": 255,
+    "g": 255,
+    "b": 0,
+    "hex": "#ffff00",
+    "basePrice": 850,
+    "rarity": "Uncommon"
+  },
+  {
+    "id": "teal",
+    "name": "ティールパール (Teal Pearl)",
+    "r": 0,
+    "g": 128,
+    "b": 128,
+    "hex": "#008080",
+    "basePrice": 630,
+    "rarity": "Common"
+  },
+  {
+    "id": "azure",
+    "name": "オパール (Opal)",
+    "r": 240,
+    "g": 255,
+    "b": 255,
+    "hex": "#f0ffff",
+    "basePrice": 600,
+    "rarity": "Common"
+  },
+  {
+    "id": "paleturquoise",
+    "name": "ペルシアンターコイズ (Persian Turquoise)",
+    "r": 175,
+    "g": 238,
+    "b": 238,
+    "hex": "#afeeee",
+    "basePrice": 680,
+    "rarity": "Common"
+  },
+  {
+    "id": "lavender",
+    "name": "ラベンダージェダイト (Lavender Jadeite)",
+    "r": 230,
+    "g": 230,
+    "b": 250,
+    "hex": "#e6e6fa",
+    "basePrice": 830,
+    "rarity": "Common"
+  },
+  {
+    "id": "mediumturquoise",
+    "name": "グリーンターコイズ (Green Turquoise)",
+    "r": 72,
+    "g": 209,
+    "b": 204,
+    "hex": "#48d1cc",
+    "basePrice": 770,
+    "rarity": "Common"
+  },
+  {
+    "id": "fuchsia",
+    "name": "ルベライト (Rubellite)",
+    "r": 255,
+    "g": 0,
+    "b": 255,
+    "hex": "#ff00ff",
+    "basePrice": 600,
+    "rarity": "Common"
+  },
+  {
+    "id": "darksalmon",
+    "name": "サモナイト (Summonite)",
+    "r": 233,
+    "g": 150,
+    "b": 122,
+    "hex": "#e9967a",
+    "basePrice": 950,
+    "rarity": "Common"
+  },
+  {
+    "id": "darkgray",
+    "name": "灰碧玉 (Gray Jasper)",
+    "r": 169,
+    "g": 169,
+    "b": 169,
+    "hex": "#a9a9a9",
+    "basePrice": 950,
+    "rarity": "Common"
+  },
+  {
+    "id": "dodgerblue",
+    "name": "ブルートパーズ (Blue Topaz)",
+    "r": 30,
+    "g": 144,
+    "b": 255,
+    "hex": "#1e90ff",
+    "basePrice": 670,
+    "rarity": "Common"
+  },
+  {
+    "id": "yellowgreen",
+    "name": "ペリドット (Peridot)",
+    "r": 154,
+    "g": 205,
+    "b": 50,
+    "hex": "#9acd32",
+    "basePrice": 930,
+    "rarity": "Common"
+  },
+  {
+    "id": "cornsilk",
+    "name": "コーンシルカイト (Cornsilkite)",
+    "r": 255,
+    "g": 248,
+    "b": 220,
+    "hex": "#fff8dc",
+    "basePrice": 880,
+    "rarity": "Common"
+  },
+  {
+    "id": "burlywood",
+    "name": "バーライト (Burlyte)",
+    "r": 222,
+    "g": 184,
+    "b": 135,
+    "hex": "#deb887",
+    "basePrice": 910,
+    "rarity": "Common"
+  },
+  {
+    "id": "darkorange",
+    "name": "ファイアオパール (Fire Opal)",
+    "r": 255,
+    "g": 140,
+    "b": 0,
+    "hex": "#ff8c00",
+    "basePrice": 880,
+    "rarity": "Common"
+  },
+  {
+    "id": "peru",
+    "name": "琥珀 (Amber)",
+    "r": 205,
+    "g": 133,
+    "b": 63,
+    "hex": "#cd853f",
+    "basePrice": 900,
+    "rarity": "Common"
+  },
+  {
+    "id": "maroon",
+    "name": "ガーネット (Garnet)",
+    "r": 128,
+    "g": 0,
+    "b": 0,
+    "hex": "#800000",
+    "basePrice": 880,
+    "rarity": "Common"
+  },
+  {
+    "id": "lightcoral",
+    "name": "珊瑚 (Coral)",
+    "r": 240,
+    "g": 128,
+    "b": 128,
+    "hex": "#f08080",
+    "basePrice": 630,
+    "rarity": "Common"
+  },
+  {
+    "id": "salmon",
+    "name": "鮭の頭 (Salmon's Head)",
+    "r": 250,
+    "g": 128,
+    "b": 114,
+    "hex": "#fa8072",
+    "basePrice": 880,
+    "rarity": "Common"
+  },
+  {
+    "id": "thistle",
+    "name": "蛍石 (Fluorite)",
+    "r": 216,
+    "g": 191,
+    "b": 216,
+    "hex": "#d8bfd8",
+    "basePrice": 910,
+    "rarity": "Common"
+  },
+  {
+    "id": "darkkhaki",
+    "name": "クリソベリル (Chrysoberyl)",
+    "r": 189,
+    "g": 183,
+    "b": 107,
+    "hex": "#bdb76b",
+    "basePrice": 870,
+    "rarity": "Common"
+  },
+  {
+    "id": "orchid",
+    "name": "トルマリン (Tourmaline)",
+    "r": 218,
+    "g": 112,
+    "b": 214,
+    "hex": "#da70d6",
+    "basePrice": 850,
+    "rarity": "Common"
+  },
+  {
+    "id": "navajowhite",
+    "name": "ピクチャージャスパー (Picture Jasper)",
+    "r": 255,
+    "g": 222,
+    "b": 173,
+    "hex": "#ffdead",
+    "basePrice": 860,
+    "rarity": "Common"
+  },
+  {
+    "id": "chartreuse",
+    "name": "シャルトリューズ (Chartreuse)",
+    "r": 127,
+    "g": 255,
+    "b": 0,
+    "hex": "#7fff00",
+    "basePrice": 850,
+    "rarity": "Common"
+  },
+  {
+    "id": "gold",
+    "name": "トパーズ (Topaz)",
+    "r": 255,
+    "g": 215,
+    "b": 0,
+    "hex": "#ffd700",
+    "basePrice": 850,
+    "rarity": "Common"
+  },
+  {
+    "id": "lightsalmon",
+    "name": "モルガナイト (Morganite)",
+    "r": 255,
+    "g": 160,
+    "b": 122,
+    "hex": "#ffa07a",
+    "basePrice": 620,
+    "rarity": "Common"
+  },
+  {
+    "id": "palevioletred",
+    "name": "クンツァイト (Kunzite)",
+    "r": 219,
+    "g": 112,
+    "b": 147,
+    "hex": "#db7093",
+    "basePrice": 850,
+    "rarity": "Common"
+  },
+  {
+    "id": "darkgreen",
+    "name": "フォレストベリル (Forest Beryl)",
+    "r": 0,
+    "g": 100,
+    "b": 0,
+    "hex": "#006400",
+    "basePrice": 830,
+    "rarity": "Common"
+  },
+  {
+    "id": "olivedrab",
+    "name": "蛇紋石 (Serpentine)",
+    "r": 107,
+    "g": 142,
+    "b": 35,
+    "hex": "#6b8e23",
+    "basePrice": 840,
+    "rarity": "Common"
+  },
+  {
+    "id": "linen",
+    "name": "ホワイトオパール (White Opal)",
+    "r": 250,
+    "g": 240,
+    "b": 230,
+    "hex": "#faf0e6",
+    "basePrice": 810,
+    "rarity": "Common"
+  },
+  {
+    "id": "powderblue",
+    "name": "ムーンストーン (Moonstone)",
+    "r": 176,
+    "g": 224,
+    "b": 230,
+    "hex": "#b0e0e6",
+    "basePrice": 620,
+    "rarity": "Common"
+  },
+  {
+    "id": "mediumaquamarine",
+    "name": "アクアマリン (Aquamarine)",
+    "r": 102,
+    "g": 205,
+    "b": 170,
+    "hex": "#66cdaa",
+    "basePrice": 830,
+    "rarity": "Common"
+  },
+  {
+    "id": "gainsboro",
+    "name": "ゲインズボロの石 (Gainsboro Stone)",
+    "r": 220,
+    "g": 220,
+    "b": 220,
+    "hex": "#dcdcdc",
+    "basePrice": 680,
+    "rarity": "Common"
+  },
+  {
+    "id": "blanchedalmond",
+    "name": "アラバスター (Alabaster)",
+    "r": 255,
+    "g": 235,
+    "b": 205,
+    "hex": "#ffebcd",
+    "basePrice": 690,
+    "rarity": "Common"
+  },
+  {
+    "id": "porpora",
+    "name": "賢者の石 (Philosopher's Stone)",
+    "r": 178,
+    "g": 0,
+    "b": 0,
+    "hex": "#B20000",
+    "basePrice": 5130,
+    "rarity": "Legendary"
+  },
+  {
+    "id": "palegreen",
+    "name": "アンドロメダの祝福 (Andromeda's Blessing)",
+    "r": 152,
+    "g": 251,
+    "b": 152,
+    "hex": "#98fb98",
+    "basePrice": 8890,
+    "rarity": "Legendary"
+  },
+  {
+    "id": "springgreen",
+    "name": "プリマヴェーラ (Primavera)",
+    "r": 0,
+    "g": 255,
+    "b": 127,
+    "hex": "#00ff7f",
+    "basePrice": 4500,
+    "rarity": "Legendary"
+  },
+  {
+    "id": "aliceblue",
+    "name": "アリスの瞳 (Alice's Eye)",
+    "r": 240,
+    "g": 248,
+    "b": 255,
+    "hex": "#f0f8ff",
+    "basePrice": 4550,
+    "rarity": "Legendary"
+  },
+  {
+    "id": "lightslategray",
+    "name": "アースフェアリーストーン (Earth Fairy Stone)",
+    "r": 119,
+    "g": 136,
+    "b": 153,
+    "hex": "#778899",
+    "basePrice": 2110,
+    "rarity": "Epic"
+  },
+  {
+    "id": "tomato",
+    "name": "トマト頭 (Tomato Head)",
+    "r": 255,
+    "g": 99,
+    "b": 71,
+    "hex": "#ff6347",
+    "basePrice": 1940,
+    "rarity": "Epic"
+  },
+  {
+    "id": "silver",
+    "name": "ディアナの矢じり (Diana's Arrowhead)",
+    "r": 192,
+    "g": 192,
+    "b": 192,
+    "hex": "#c0c0c0",
+    "basePrice": 1910,
+    "rarity": "Epic"
+  },
+  {
+    "id": "rosybrown",
+    "name": "ブラウンロージー (Brown Rosie)",
+    "r": 188,
+    "g": 143,
+    "b": 143,
+    "hex": "#bc8f8f",
+    "basePrice": 1880,
+    "rarity": "Epic"
+  },
+  {
+    "id": "purple",
+    "name": "パープルレイン (Purple Rain)",
+    "r": 128,
+    "g": 0,
+    "b": 128,
+    "hex": "#800080",
+    "basePrice": 1880,
+    "rarity": "Epic"
+  },
+  {
+    "id": "lemonchiffon",
+    "name": "妖精のシフォン (Fairy's Chiffon)",
+    "r": 255,
+    "g": 250,
+    "b": 205,
+    "hex": "#fffacd",
+    "basePrice": 1820,
+    "rarity": "Epic"
+  },
+  {
+    "id": "floralwhite",
+    "name": "クロリス (Chloris)",
+    "r": 255,
+    "g": 250,
+    "b": 240,
+    "hex": "#fffaf0",
+    "basePrice": 1800,
+    "rarity": "Epic"
+  },
+  {
+    "id": "slateblue",
+    "name": "影縛りの石 (Shadowstone)",
+    "r": 106,
+    "g": 90,
+    "b": 205,
+    "hex": "#6a5acd",
+    "basePrice": 1570,
+    "rarity": "Rare"
+  },
+  {
+    "id": "beige",
+    "name": "ノーム石 (Gnomestone)",
+    "r": 245,
+    "g": 245,
+    "b": 220,
+    "hex": "#f5f5dc",
+    "basePrice": 1260,
+    "rarity": "Rare"
+  },
+  {
+    "id": "orangered",
+    "name": "竜の涙 (Dragon's Tear)",
+    "r": 255,
+    "g": 69,
+    "b": 0,
+    "hex": "#ff4500",
+    "basePrice": 1240,
+    "rarity": "Rare"
+  },
+  {
+    "id": "indigo",
+    "name": "星降り石 (Starfallstone)",
+    "r": 75,
+    "g": 0,
+    "b": 130,
+    "hex": "#4b0082",
+    "basePrice": 1230,
+    "rarity": "Rare"
+  },
+  {
+    "id": "wheat",
+    "name": "ハーベスター (Harvestar)",
+    "r": 245,
+    "g": 222,
+    "b": 179,
+    "hex": "#f5deb3",
+    "basePrice": 1270,
+    "rarity": "Rare"
+  },
+  {
+    "id": "forestgreen",
+    "name": "エルフの魂 (Elf's Soul)",
+    "r": 34,
+    "g": 139,
+    "b": 34,
+    "hex": "#228b22",
+    "basePrice": 1170,
+    "rarity": "Rare"
+  },
+  {
+    "id": "goldenrod",
+    "name": "モナスの水晶 (Monas Quartz)",
+    "r": 218,
+    "g": 165,
+    "b": 32,
+    "hex": "#daa520",
+    "basePrice": 1260,
+    "rarity": "Rare"
+  },
+  {
+    "id": "deepskyblue",
+    "name": "スカイダイヤモンド (Sky Diamond)",
+    "r": 0,
+    "g": 191,
+    "b": 255,
+    "hex": "#00bfff",
+    "basePrice": 1260,
+    "rarity": "Rare"
+  },
+  {
+    "id": "lightcyan",
+    "name": "エーテリウム (Aetherium)",
+    "r": 224,
+    "g": 255,
+    "b": 255,
+    "hex": "#e0ffff",
+    "basePrice": 1100,
+    "rarity": "Rare"
+  },
+  {
+    "id": "peachpuff",
+    "name": "マネーメイカー (Money Maker)",
+    "r": 255,
+    "g": 218,
+    "b": 185,
+    "hex": "#ffdab9",
+    "basePrice": 1380,
+    "rarity": "Rare"
+  },
+  {
+    "id": "mediumspringgreen",
+    "name": "春のブーケ (Spring Bouquet)",
+    "r": 0,
+    "g": 250,
+    "b": 154,
+    "hex": "#00fa9a",
+    "basePrice": 1130,
+    "rarity": "Rare"
+  },
+  {
+    "id": "darkturquoise",
+    "name": "スパイダーウェブターコイズ (Spiderweb Turquoise)",
+    "r": 0,
+    "g": 206,
+    "b": 209,
+    "hex": "#00ced1",
+    "basePrice": 850,
+    "rarity": "Uncommon"
+  },
+  {
+    "id": "coral",
+    "name": "パパラチアサファイア (Padparadscha Sapphire)",
+    "r": 255,
+    "g": 127,
+    "b": 80,
+    "hex": "#ff7f50",
+    "basePrice": 1150,
+    "rarity": "Uncommon"
+  },
+  {
+    "id": "hotpink",
+    "name": "桃色真珠 (Pink Pearl)",
+    "r": 255,
+    "g": 105,
+    "b": 180,
+    "hex": "#ff69b4",
+    "basePrice": 1130,
+    "rarity": "Uncommon"
+  },
+  {
+    "id": "white",
+    "name": "ダイヤモンド (Diamond)",
+    "r": 255,
+    "g": 255,
+    "b": 255,
+    "hex": "#ffffff",
+    "basePrice": 950,
+    "rarity": "Uncommon"
+  },
+  {
+    "id": "lightyellow",
+    "name": "ヘリオドール (Heliodor)",
+    "r": 255,
+    "g": 255,
+    "b": 224,
+    "hex": "#ffffe0",
+    "basePrice": 850,
+    "rarity": "Uncommon"
+  },
+  {
+    "id": "lightgoldenrodyellow",
+    "name": "レモンクォーツ (Lemon Quartz)",
+    "r": 250,
+    "g": 250,
+    "b": 210,
+    "hex": "#fafad2",
+    "basePrice": 930,
+    "rarity": "Uncommon"
+  },
+  {
+    "id": "blue",
+    "name": "サファイア (Sapphire)",
+    "r": 0,
+    "g": 0,
+    "b": 255,
+    "hex": "#0000ff",
+    "basePrice": 850,
+    "rarity": "Uncommon"
+  },
+  {
+    "id": "green",
+    "name": "エメラルド (Emerald)",
+    "r": 0,
+    "g": 128,
+    "b": 0,
+    "hex": "#008000",
+    "basePrice": 850,
+    "rarity": "Uncommon"
+  },
+  {
+    "id": "red",
+    "name": "ルビー (Ruby)",
+    "r": 255,
+    "g": 0,
+    "b": 0,
+    "hex": "#ff0000",
+    "basePrice": 850,
+    "rarity": "Uncommon"
+  },
+  {
+    "id": "oseltealedge",
+    "name": "アレキサンドライト (Alexandrite)",
+    "r": 0,
+    "g": 95,
+    "b": 106,
+    "hex": "#005F6A",
+    "basePrice": 870,
+    "rarity": "Uncommon"
+  },
+  {
+    "id": "steelblue",
+    "name": "カイヤナイト (Kyanite)",
+    "r": 70,
+    "g": 130,
+    "b": 180,
+    "hex": "#4682b4",
+    "basePrice": 1040,
+    "rarity": "Uncommon"
+  },
+  {
+    "id": "darkcyan",
+    "name": "ティールトルマリン (Teal Tourmaline)",
+    "r": 0,
+    "g": 139,
+    "b": 139,
+    "hex": "#008b8b",
+    "basePrice": 880,
+    "rarity": "Uncommon"
+  },
+  {
+    "id": "gray",
+    "name": "灰月長石 (Gray Moonstone)",
+    "r": 128,
+    "g": 128,
+    "b": 128,
+    "hex": "#808080",
+    "basePrice": 1170,
+    "rarity": "Uncommon"
+  },
+  {
+    "id": "lightgreen",
+    "name": "エルフ石 (Elven Gem)",
+    "r": 144,
+    "g": 238,
+    "b": 144,
+    "hex": "#90ee90",
+    "basePrice": 1210,
+    "rarity": "Uncommon"
+  },
+  {
+    "id": "plum",
+    "name": "ナイトプラム (Night Plum)",
+    "r": 221,
+    "g": 160,
+    "b": 221,
+    "hex": "#dda0dd",
+    "basePrice": 850,
+    "rarity": "Uncommon"
+  },
+  {
+    "id": "lime",
+    "name": "ライムライト (Limelite)",
+    "r": 0,
+    "g": 255,
+    "b": 0,
+    "hex": "#00ff00",
+    "basePrice": 850,
+    "rarity": "Uncommon"
+  },
+  {
+    "id": "mintcream",
+    "name": "薫乳晶 (Smoky Milky Crystal)",
+    "r": 245,
+    "g": 255,
+    "b": 250,
+    "hex": "#f5fffa",
+    "basePrice": 1050,
+    "rarity": "Uncommon"
+  },
+  {
+    "id": "aqua",
+    "name": "青水晶 (Blue Crystal)",
+    "r": 0,
+    "g": 255,
+    "b": 255,
+    "hex": "#00ffff",
+    "basePrice": 850,
+    "rarity": "Uncommon"
+  },
+  {
+    "id": "mediumpurple",
+    "name": "アメジスト (Amethyst)",
+    "r": 147,
+    "g": 112,
+    "b": 219,
+    "hex": "#9370db",
+    "basePrice": 930,
+    "rarity": "Common"
+  },
+  {
+    "id": "darkgoldenrod",
+    "name": "ヘソナイト (Hessonite)",
+    "r": 184,
+    "g": 134,
+    "b": 11,
+    "hex": "#b8860b",
+    "basePrice": 910,
+    "rarity": "Common"
+  },
+  {
+    "id": "darkmagenta",
+    "name": "紫曜石 (Violet Obsidian)",
+    "r": 139,
+    "g": 0,
+    "b": 139,
+    "hex": "#8b008b",
+    "basePrice": 880,
+    "rarity": "Common"
+  },
+  {
+    "id": "lightskyblue",
+    "name": "ブルージルコン (Blue Zircon)",
+    "r": 135,
+    "g": 206,
+    "b": 250,
+    "hex": "#87cefa",
+    "basePrice": 910,
+    "rarity": "Common"
+  },
+  {
+    "id": "skyblue",
+    "name": "ラリマー (Larimar)",
+    "r": 135,
+    "g": 206,
+    "b": 235,
+    "hex": "#87ceeb",
+    "basePrice": 910,
+    "rarity": "Common"
+  },
+  {
+    "id": "saddlebrown",
+    "name": "ホークスアイ (Hawk's Eye)",
+    "r": 139,
+    "g": 69,
+    "b": 19,
+    "hex": "#8b4513",
+    "basePrice": 900,
+    "rarity": "Common"
+  },
+  {
+    "id": "navy",
+    "name": "ラピスナウタエ (Lapis Nautae)",
+    "r": 0,
+    "g": 0,
+    "b": 128,
+    "hex": "#000080",
+    "basePrice": 630,
+    "rarity": "Common"
+  },
+  {
+    "id": "darkblue",
+    "name": "インディコライト (Indigolite)",
+    "r": 0,
+    "g": 0,
+    "b": 139,
+    "hex": "#00008b",
+    "basePrice": 630,
+    "rarity": "Common"
+  },
+  {
+    "id": "darkseagreen",
+    "name": "翡翠 (Jade)",
+    "r": 143,
+    "g": 188,
+    "b": 143,
+    "hex": "#8fbc8f",
+    "basePrice": 910,
+    "rarity": "Common"
+  },
+  {
+    "id": "olive",
+    "name": "デザートオリーブ (Desert Olive)",
+    "r": 128,
+    "g": 128,
+    "b": 0,
+    "hex": "#808000",
+    "basePrice": 880,
+    "rarity": "Common"
+  },
+  {
+    "id": "khaki",
+    "name": "カーカイト (khakite)",
+    "r": 240,
+    "g": 230,
+    "b": 140,
+    "hex": "#f0e68c",
+    "basePrice": 840,
+    "rarity": "Common"
+  },
+  {
+    "id": "lightpink",
+    "name": "スピネル (Spinel)",
+    "r": 255,
+    "g": 182,
+    "b": 193,
+    "hex": "#ffb6c1",
+    "basePrice": 820,
+    "rarity": "Common"
+  },
+  {
+    "id": "cadetblue",
+    "name": "ジルコン (Zircon)",
+    "r": 95,
+    "g": 158,
+    "b": 160,
+    "hex": "#5f9ea0",
+    "basePrice": 810,
+    "rarity": "Common"
+  },
+  {
+    "id": "darkolivegreen",
+    "name": "モスアゲート (Moss Agate)",
+    "r": 85,
+    "g": 107,
+    "b": 47,
+    "hex": "#556b2f",
+    "basePrice": 790,
+    "rarity": "Common"
+  },
+  {
+    "id": "brown",
+    "name": "レッドジャスパー (Red Jasper)",
+    "r": 165,
+    "g": 42,
+    "b": 42,
+    "hex": "#a52a2a",
+    "basePrice": 780,
+    "rarity": "Common"
+  },
+  {
+    "id": "orange",
+    "name": "シトリン (Citrine)",
+    "r": 255,
+    "g": 165,
+    "b": 0,
+    "hex": "#ffa500",
+    "basePrice": 780,
+    "rarity": "Common"
+  },
+  {
+    "id": "sienna",
+    "name": "瑪瑙 (Agate)",
+    "r": 160,
+    "g": 82,
+    "b": 45,
+    "hex": "#a0522d",
+    "basePrice": 780,
+    "rarity": "Common"
+  },
+  {
+    "id": "darkslateblue",
+    "name": "タンザナイト (Tanzanite)",
+    "r": 72,
+    "g": 61,
+    "b": 139,
+    "hex": "#483d8b",
+    "basePrice": 770,
+    "rarity": "Common"
+  },
+  {
+    "id": "moccasin",
+    "name": "旅路石 (Trailstone)",
+    "r": 255,
+    "g": 228,
+    "b": 181,
+    "hex": "#ffe4b5",
+    "basePrice": 760,
+    "rarity": "Common"
+  },
+  {
+    "id": "bisque",
+    "name": "クリームパール (Cream Pearl)",
+    "r": 255,
+    "g": 228,
+    "b": 196,
+    "hex": "#ffe4c4",
+    "basePrice": 760,
+    "rarity": "Common"
+  },
+  {
+    "id": "sandybrown",
+    "name": "サンストーン (Sunstone)",
+    "r": 244,
+    "g": 164,
+    "b": 96,
+    "hex": "#f4a460",
+    "basePrice": 760,
+    "rarity": "Common"
+  },
+  {
+    "id": "ivory",
+    "name": "象牙石 (Ivoryte)",
+    "r": 255,
+    "g": 255,
+    "b": 240,
+    "hex": "#fffff0",
+    "basePrice": 740,
+    "rarity": "Common"
+  },
+  {
+    "id": "turquoise",
+    "name": "ターコイズ (Turquoise)",
+    "r": 64,
+    "g": 224,
+    "b": 208,
+    "hex": "#40e0d0",
+    "basePrice": 740,
+    "rarity": "Common"
+  },
+  {
+    "id": "limegreen",
+    "name": "ツァボライト (Tsavorite)",
+    "r": 50,
+    "g": 205,
+    "b": 50,
+    "hex": "#32cd32",
+    "basePrice": 710,
+    "rarity": "Common"
+  },
+  {
+    "id": "lightgray",
+    "name": "ハウライト (Howlite)",
+    "r": 211,
+    "g": 211,
+    "b": 211,
+    "hex": "#d3d3d3",
+    "basePrice": 720,
+    "rarity": "Common"
+  },
+  {
+    "id": "mediumseagreen",
+    "name": "マラカイト (Malachite)",
+    "r": 60,
+    "g": 179,
+    "b": 113,
+    "hex": "#3cb371",
+    "basePrice": 720,
+    "rarity": "Common"
+  },
+  {
+    "id": "chocolate",
+    "name": "カーネリアン (Carnelian)",
+    "r": 210,
+    "g": 105,
+    "b": 30,
+    "hex": "#d2691e",
+    "basePrice": 690,
+    "rarity": "Common"
+  },
+  {
+    "id": "tan",
+    "name": "タイガーアイ (Tiger Eye)",
+    "r": 210,
+    "g": 180,
+    "b": 140,
+    "hex": "#d2b48c",
+    "basePrice": 680,
+    "rarity": "Common"
+  },
+  {
+    "id": "seashell",
+    "name": "真珠 (Pearl)",
+    "r": 255,
+    "g": 245,
+    "b": 238,
+    "hex": "#fff5ee",
+    "basePrice": 780,
+    "rarity": "Common"
+  },
+  {
+    "id": "pink",
+    "name": "ローズクォーツ (Rose Quartz)",
+    "r": 255,
+    "g": 192,
+    "b": 203,
+    "hex": "#ffc0cb",
+    "basePrice": 680,
+    "rarity": "Common"
+  },
+  {
+    "id": "lightseagreen",
+    "name": "クリソコラ (Chrysocolla)",
+    "r": 32,
+    "g": 178,
+    "b": 170,
+    "hex": "#20b2aa",
+    "basePrice": 670,
+    "rarity": "Common"
+  },
+  {
+    "id": "midnightblue",
+    "name": "ラピスラズリ (Lapis Lazuli)",
+    "r": 25,
+    "g": 25,
+    "b": 112,
+    "hex": "#191970",
+    "basePrice": 670,
+    "rarity": "Common"
+  }
 ]
