@@ -1,4 +1,4 @@
-import { MinerGame } from './miner.js';
+import { MinerGame, rollStonesForSpots } from './miner.js';
 import { Appraiser } from './appraiser.js';
 
 let money = 15000; 
@@ -170,13 +170,14 @@ btnHireMiner.addEventListener('click', () => {
   isHiredMode = true; 
   updateMoneyDisplay();
   
-  setupAppraisalRoom(10);
+  setupAppraisalRoom(rollStonesForSpots(10));
   showScreen(screenAppraisal);
 });
 
 btnGotoAppraisal.addEventListener('click', () => {
-  const securedCount = miner.finishAndGetSecuredGems();
-  setupAppraisalRoom(securedCount);
+  const securedSpots = miner.finishAndGetSecuredGems();
+  // 原石の総数は鑑定所で初めて分かる（1箇所から1〜3個の抽選）
+  setupAppraisalRoom(rollStonesForSpots(securedSpots));
   showScreen(screenAppraisal);
 });
 

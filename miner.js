@@ -1,13 +1,23 @@
+// 確保したスポット数から原石の総数を抽選する（1箇所から1〜3個: 70% / 25% / 5%）
+export function rollStonesForSpots(spots) {
+  let total = 0;
+  for (let i = 0; i < spots; i++) {
+    const r = Math.random();
+    total += r < 0.70 ? 1 : (r < 0.95 ? 2 : 3);
+  }
+  return total;
+}
+
 export class MinerGame {
   constructor(boardEl, staminaEl, flagCountEl, onComplete) {
     this.boardEl = boardEl;
     this.staminaEl = staminaEl;
     this.flagCountEl = flagCountEl;
     this.onComplete = onComplete;
-    this.rows = 10;
-    this.cols = 10;
+    this.rows = 8;
+    this.cols = 8;
     this.totalGems = 10;
-    this.maxStamina = 30;
+    this.maxStamina = 20;
     
     this.stamina = this.maxStamina;
     this.board = [];
@@ -154,7 +164,7 @@ export class MinerGame {
         if (typeof this.onComplete === 'function') {
           this.onComplete();
         } else {
-          alert("すべての原石（10個）の探索が完了しました！\n採掘を終了して鑑定所へ向かいましょう。");
+          alert("すべての宝石スポット（10箇所）の探索が完了しました！\n採掘を終了して鑑定所へ向かいましょう。");
         }
       }, 100);
     }

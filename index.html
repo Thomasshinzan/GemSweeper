@@ -21,8 +21,8 @@
     
     #game-info { display: flex; justify-content: space-around; background: #222; padding: 15px; border-radius: 8px; margin-bottom: 20px; border: 1px solid #444; }
     .info-item { font-size: 1.2rem; font-weight: bold; }
-    #board { display: inline-grid; grid-template-columns: repeat(10, 30px); gap: 2px; background-color: #333; padding: 8px; border-radius: 5px; margin-bottom: 20px; border: 3px solid #222; }
-    .cell { width: 30px; height: 30px; background-color: #777; box-shadow: inset 2px 2px 4px rgba(255,255,255,0.2), inset -2px -2px 4px rgba(0,0,0,0.5); display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 14px; cursor: pointer; user-select: none; border-radius: 3px; }
+    #board { display: inline-grid; grid-template-columns: repeat(8, 40px); gap: 2px; background-color: #333; padding: 8px; border-radius: 5px; margin-bottom: 20px; border: 3px solid #222; }
+    .cell { width: 40px; height: 40px; background-color: #777; box-shadow: inset 2px 2px 4px rgba(255,255,255,0.2), inset -2px -2px 4px rgba(0,0,0,0.5); display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 18px; cursor: pointer; user-select: none; border-radius: 3px; }
     .cell.open { background-color: #aaa; box-shadow: inset 1px 1px 3px rgba(0,0,0,0.5); color: #000; }
     .cell.shattered { background-color: #e74c3c; box-shadow: inset 1px 1px 3px rgba(0,0,0,0.8); }
     #tools { display: flex; justify-content: center; gap: 20px; margin-bottom: 30px; }
@@ -70,7 +70,7 @@
 <body>
   <div id="custom-alert-overlay" class="modal-overlay">
     <div class="modal-box">
-      <p>すべての原石（10個）の探索が完了しました！<br>採掘を終了して鑑定所へ向かいましょう。</p>
+      <p>すべての宝石スポット（10箇所）の探索が完了しました！<br>採掘を終了して鑑定所へ向かいましょう。</p>
       <button id="close-alert-btn" class="modal-btn">OK</button>
     </div>
   </div>
