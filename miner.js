@@ -79,9 +79,9 @@ export class MinerGame {
   }
 
   handleCellClick(r, c) {
-    if (this.gameOver) return;
     const cellData = this.board[r][c];
-    
+
+    // 確保（旗）はスタミナを消費しないので、ツルハシが尽きた後でも操作できる
     if (this.currentMode === 'flag') {
       if (!cellData.isOpen) {
         cellData.isFlagged = !cellData.isFlagged;
@@ -90,6 +90,7 @@ export class MinerGame {
       return;
     }
 
+    if (this.gameOver) return;
     if (cellData.isOpen || cellData.isFlagged) return;
 
     this.stamina--;

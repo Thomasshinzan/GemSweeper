@@ -1,4 +1,4 @@
-import { MinerGame, rollStonesForSpots } from './miner.js';
+import { MinerGame, rollStonesForSpots } from './miner.js?v=2';
 import { Appraiser } from './appraiser.js';
 
 let money = 15000; 
