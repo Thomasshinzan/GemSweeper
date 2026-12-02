@@ -1,5 +1,14 @@
 import { MinerGame, rollStonesForSpots } from './miner.js?v=3';
 import { Appraiser } from './appraiser.js';
+import { RARITY_ORDER, rarityColor, createZukanEntry, recordAppraisal, pickLegacyZukan } from './zukanStore.js?v=1';
+
+// セーブは Gem Sweeper 専用キーを使う。旧キー rgbMiner_* は RGB GemStone Museum と
+// 共通で、同じブラウザだと所持金と図鑑を上書きし合うため分離した。
+// 旧キーは移行時の読み取り専用で、二度と書き込まない（あちらのセーブを壊さないため）。
+const SAVE_MONEY_KEY = 'gemSweeper_money';
+const SAVE_ZUKAN_KEY = 'gemSweeper_zukan';
+const LEGACY_MONEY_KEY = 'rgbMiner_money';
+const LEGACY_ZUKAN_KEY = 'rgbMiner_zukan';
 
 let money = 15000; 
 const COST_MINING_RIGHT = 5000; 
@@ -80,32 +89,52 @@ function showScreen(screenEl) {
 }
 
 function saveData() {
-  localStorage.setItem('rgbMiner_money', money.toString());
-  
+  localStorage.setItem(SAVE_MONEY_KEY, money.toString());
+
   const zukanToSave = {};
   for (const key in zukanData) {
+    const e = zukanData[key];
     zukanToSave[key] = {
-      discovered: zukanData[key].discovered,
-      maxPrice: zukanData[key].maxPrice
+      discovered: e.discovered,
+      maxPrice: e.maxPrice,
+      maxPurity: e.maxPurity,
+      bestCarat: e.bestCarat,
+      bestClarity: e.bestClarity
     };
   }
-  localStorage.setItem('rgbMiner_zukan', JSON.stringify(zukanToSave));
+  localStorage.setItem(SAVE_ZUKAN_KEY, JSON.stringify(zukanToSave));
+}
+
+function applyZukanSave(parsed) {
+  for (const key in parsed) {
+    if (zukanData[key]) {
+      zukanData[key].discovered = !!parsed[key].discovered;
+      zukanData[key].maxPrice = parsed[key].maxPrice || 0;
+      zukanData[key].maxPurity = parsed[key].maxPurity || 0;
+      zukanData[key].bestCarat = parsed[key].bestCarat || 0;
+      zukanData[key].bestClarity = parsed[key].bestClarity || '-';
+    }
+  }
 }
 
 function loadSaveData() {
-  const savedMoney = localStorage.getItem('rgbMiner_money');
-  if (savedMoney !== null) {
-    money = parseInt(savedMoney, 10);
+  let savedMoney = localStorage.getItem(SAVE_MONEY_KEY);
+  if (savedMoney === null) {
+    savedMoney = localStorage.getItem(LEGACY_MONEY_KEY); // 旧キーからの移行
   }
-  
-  const savedZukan = localStorage.getItem('rgbMiner_zukan');
+  if (savedMoney !== null) {
+    const parsedMoney = parseInt(savedMoney, 10);
+    if (!Number.isNaN(parsedMoney)) money = parsedMoney;
+  }
+
+  const savedZukan = localStorage.getItem(SAVE_ZUKAN_KEY);
   if (savedZukan) {
-    const parsed = JSON.parse(savedZukan);
-    for (const key in parsed) {
-      if (zukanData[key]) {
-        zukanData[key].discovered = parsed[key].discovered;
-        zukanData[key].maxPrice = parsed[key].maxPrice;
-      }
+    applyZukanSave(JSON.parse(savedZukan));
+  } else {
+    // 旧キーからの移行：Gem Sweeper 形式（maxPrice を持つ）のエントリだけ取り込む
+    const legacyZukan = localStorage.getItem(LEGACY_ZUKAN_KEY);
+    if (legacyZukan) {
+      applyZukanSave(pickLegacyZukan(JSON.parse(legacyZukan)));
     }
   }
 }
@@ -124,7 +153,7 @@ document.getElementById('tool-flag').addEventListener('click', (e) => {
 async function startApp() {
   await appraiser.loadGemData();
   appraiser.gemData.forEach(gem => {
-    zukanData[gem.id] = { discovered: false, maxPrice: 0, ref: gem };
+    zukanData[gem.id] = { ...createZukanEntry(), ref: gem };
   });
   
   loadSaveData(); 
@@ -199,13 +228,18 @@ confirmNoBtn.addEventListener('click', () => {
 });
 
 confirmYesBtn.addEventListener('click', () => {
-  localStorage.removeItem('rgbMiner_money');
-  localStorage.removeItem('rgbMiner_zukan');
-  
+  // 消すのは Gem Sweeper 専用キーだけ（旧キーは RGB GemStone Museum の領域）
+  localStorage.removeItem(SAVE_MONEY_KEY);
+  localStorage.removeItem(SAVE_ZUKAN_KEY);
+
   money = 15000;
   Object.values(zukanData).forEach(entry => {
-    entry.discovered = false;
-    entry.maxPrice = 0;
+    const fresh = createZukanEntry();
+    entry.discovered = fresh.discovered;
+    entry.maxPrice = fresh.maxPrice;
+    entry.maxPurity = fresh.maxPurity;
+    entry.bestCarat = fresh.bestCarat;
+    entry.bestClarity = fresh.bestClarity;
   });
   
   updateMoneyDisplay();
@@ -214,45 +248,88 @@ confirmYesBtn.addEventListener('click', () => {
 });
 
 function renderZukan() {
-  const grid = document.getElementById('zukan-grid');
-  grid.innerHTML = '';
-  
+  const container = document.getElementById('zukan-list-container');
+  container.innerHTML = '';
+
   zukanFocusVisual.className = 'focus-gem empty';
   zukanFocusVisual.style.backgroundColor = '';
   zukanFocusName.textContent = '宝石を選択してください';
   zukanFocusName.style.color = '#fff';
-  zukanFocusPrice.textContent = '最高額: --- G';
+  zukanFocusPrice.textContent = '最高純度: ---%';
   zukanFocusPrice.style.color = '#55ff55';
-  
-  Object.values(zukanData).forEach(entry => {
-    const slot = document.createElement('div');
-    slot.className = 'zukan-slot';
-    const gem = entry.ref;
-    
-    if (entry.discovered) {
-      const gemEl = document.createElement('div');
-      gemEl.className = 'gem-visual';
-      gemEl.style.backgroundColor = `rgb(${gem.r}, ${gem.g}, ${gem.b})`;
-      slot.appendChild(gemEl);
-    }
 
-    slot.addEventListener('click', () => {
+  const allEntries = Object.values(zukanData);
+  const discoveredCount = allEntries.filter(e => e.discovered).length;
+  const progressEl = document.getElementById('zukan-progress');
+  if (progressEl) {
+    progressEl.textContent = `収集率: ${discoveredCount} / ${allEntries.length}`;
+  }
+
+  RARITY_ORDER.forEach(rarity => {
+    const gemsInRarity = allEntries.filter(e => e.ref.rarity === rarity);
+    if (gemsInRarity.length === 0) return;
+
+    const section = document.createElement('div');
+    section.className = `rarity-section section-${rarity}`;
+
+    const header = document.createElement('div');
+    header.className = `rarity-header header-${rarity}`;
+    const discInRarity = gemsInRarity.filter(e => e.discovered).length;
+    header.textContent = `[${rarity}] ${discInRarity} / ${gemsInRarity.length}`;
+    section.appendChild(header);
+
+    const grid = document.createElement('div');
+    grid.className = 'rarity-grid';
+
+    gemsInRarity.forEach(entry => {
+      const slot = document.createElement('div');
+      slot.className = 'zukan-slot';
+      const gem = entry.ref;
+
       if (entry.discovered) {
-        zukanFocusVisual.className = 'focus-gem';
-        zukanFocusVisual.style.backgroundColor = `rgb(${gem.r}, ${gem.g}, ${gem.b})`;
-        zukanFocusName.textContent = gem.name;
-        zukanFocusName.style.color = '#ffd700';
-        zukanFocusPrice.textContent = `最高額: ${entry.maxPrice.toLocaleString()} G`;
-      } else {
-        zukanFocusVisual.className = 'focus-gem empty';
-        zukanFocusVisual.style.backgroundColor = '';
-        zukanFocusName.textContent = '？？？';
-        zukanFocusName.style.color = '#777';
-        zukanFocusPrice.textContent = '最高額: --- G';
+        const gemEl = document.createElement('div');
+        gemEl.className = 'gem-visual';
+        gemEl.style.backgroundColor = `rgb(${gem.r}, ${gem.g}, ${gem.b})`;
+        slot.appendChild(gemEl);
       }
+
+      slot.addEventListener('click', () => {
+        if (entry.discovered) {
+          zukanFocusVisual.className = 'focus-gem';
+          zukanFocusVisual.style.backgroundColor = `rgb(${gem.r}, ${gem.g}, ${gem.b})`;
+
+          const nameMatch = gem.name.match(/^(.*?)\s*\((.*)\)\s*$/);
+          if (nameMatch) {
+            const jpName = nameMatch[1];
+            const enName = nameMatch[2];
+            const jpClass = jpName.length >= 13 ? 'zukan-name-jp long' : 'zukan-name-jp';
+            const enClass = enName.length >= 21 ? 'zukan-name-en long' : 'zukan-name-en';
+            zukanFocusName.innerHTML = `<span class="${jpClass}">${jpName}</span><span class="${enClass}">(${enName})</span>`;
+          } else {
+            zukanFocusName.textContent = gem.name;
+          }
+          zukanFocusName.style.color = '#d4af37';
+
+          if (entry.maxPurity > 0) {
+            zukanFocusPrice.innerHTML = `<span style="color:${rarityColor(gem.rarity)}; margin-right:10px;">[${gem.rarity}]</span>最高純度: ${entry.maxPurity.toFixed(1)}%<br><span class="zukan-sub">${entry.bestCarat} ct / 透明度: ${entry.bestClarity}</span><br>最高額: ${entry.maxPrice.toLocaleString()} G`;
+          } else {
+            // 旧セーブから移行した記録は純度記録を持たない
+            zukanFocusPrice.innerHTML = `<span style="color:${rarityColor(gem.rarity)}; margin-right:10px;">[${gem.rarity}]</span>最高純度: ---%<br>最高額: ${entry.maxPrice.toLocaleString()} G`;
+          }
+        } else {
+          zukanFocusVisual.className = 'focus-gem empty';
+          zukanFocusVisual.style.backgroundColor = '';
+          zukanFocusName.textContent = '？？？';
+          zukanFocusName.style.color = '#777';
+          zukanFocusPrice.textContent = '最高純度: ---%';
+        }
+      });
+
+      grid.appendChild(slot);
     });
 
-    grid.appendChild(slot);
+    section.appendChild(grid);
+    container.appendChild(section);
   });
 }
 
@@ -299,29 +376,13 @@ function setupAppraisalRoom(gemCount) {
         }
         roughStone.classList.add('appraised');
 
-        // 💡 記録の判定と保存
+        // 💡 記録の判定と保存（RGB方式：純度記録が更新されたら High Score）
         if (!gemResult.isKuzu && gemResult.id) {
           const zEntry = zukanData[gemResult.id];
-          
-          if (!zEntry.discovered) {
-            isNew = true;
-          } else if (gemResult.price > zEntry.maxPrice) {
-            isHighScore = true;
-          }
-
-          zEntry.discovered = true;
-          if (gemResult.price > zEntry.maxPrice) {
-            zEntry.maxPrice = gemResult.price;
-          }
-          saveData(); 
-        }
-      } else {
-        // すでに開いている石を再度クリックした時もバッジ判定を再現する（簡易的）
-        if (!gemResult.isKuzu && gemResult.id) {
-           const zEntry = zukanData[gemResult.id];
-           if (gemResult.price >= zEntry.maxPrice && gemResult.price > 0) {
-              isHighScore = true; 
-           }
+          const rec = recordAppraisal(zEntry, gemResult);
+          isNew = rec.isNew;
+          isHighScore = rec.isPurityRecord;
+          saveData();
         }
       }
       
