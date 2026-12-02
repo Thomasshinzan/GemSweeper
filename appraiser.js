@@ -12,10 +12,22 @@ export class Appraiser {
     this.threshold = 20; 
   }
 
+  // 読み込みに失敗したら false を返す（呼び出し側がダイアログで知らせる）。
+  // 失敗したまま進むと全てクズ石になり図鑑も空になるため、握りつぶさない。
   async loadGemData(jsonPath = 'gem.json') {
-    const response = await fetch(jsonPath);
-    this.gemData = await response.json();
-    console.log("宝石マスターデータ読み込み完了");
+    try {
+      const response = await fetch(jsonPath);
+      if (!response.ok) throw new Error(`HTTP ${response.status}`);
+      const data = await response.json();
+      if (!Array.isArray(data) || data.length === 0) throw new Error('gem data is empty');
+      this.gemData = data;
+      console.log("宝石マスターデータ読み込み完了");
+      return true;
+    } catch (e) {
+      console.error("宝石マスターデータ読み込み失敗", e);
+      this.gemData = [];
+      return false;
+    }
   }
 
   // 職人フラグ(isHired)は今後の拡張用に残しつつ、ペナルティ処理のみ撤廃

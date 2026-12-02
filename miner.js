@@ -158,8 +158,6 @@ export class MinerGame {
       setTimeout(() => {
         if (typeof this.onComplete === 'function') {
           this.onComplete();
-        } else {
-          alert("すべての宝石スポット（10箇所）の探索が完了しました！\n採掘を終了して鑑定所へ向かいましょう。");
         }
       }, 100);
     }

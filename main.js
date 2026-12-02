@@ -1,5 +1,5 @@
-import { MinerGame, rollStonesForSpots } from './miner.js?v=3';
-import { Appraiser } from './appraiser.js?v=1';
+import { MinerGame, rollStonesForSpots } from './miner.js?v=4';
+import { Appraiser } from './appraiser.js?v=2';
 import { RARITY_ORDER, rarityColor, createZukanEntry, recordAppraisal, pickLegacyZukan } from './zukanStore.js?v=1';
 
 // セーブは Gem Sweeper 専用キーを使う。旧キー rgbMiner_* は RGB GemStone Museum と
@@ -58,18 +58,29 @@ const confirmOverlay = document.getElementById('confirm-overlay');
 const confirmYesBtn = document.getElementById('confirm-yes-btn');
 const confirmNoBtn = document.getElementById('confirm-no-btn');
 
+let alertOkAction = null;
+
+// ゲーム内ダイアログ（ブラウザ標準の alert は使わない）
+function showCustomAlert(message, onOk = null) {
+  const msgEl = document.getElementById('custom-alert-message');
+  if (msgEl) msgEl.innerHTML = message;
+  alertOkAction = onOk;
+  if (customAlertOverlay) customAlertOverlay.style.display = 'flex';
+}
+
 if (closeAlertBtn) {
   closeAlertBtn.addEventListener('click', () => {
     if (customAlertOverlay) customAlertOverlay.style.display = 'none';
+    if (alertOkAction) {
+      const action = alertOkAction;
+      alertOkAction = null;
+      action();
+    }
   });
 }
 
 function onMiningComplete() {
-  if (customAlertOverlay) {
-    customAlertOverlay.style.display = 'flex';
-  } else {
-    alert("すべての原石の探索が完了しました！\n鑑定所へ向かいましょう。");
-  }
+  showCustomAlert('すべての宝石スポット（10箇所）の探索が完了しました！<br>採掘を終了して鑑定所へ向かいましょう。');
 }
 
 const appraiser = new Appraiser();
@@ -154,7 +165,12 @@ document.getElementById('tool-flag').addEventListener('click', (e) => {
 });
 
 async function startApp() {
-  await appraiser.loadGemData();
+  const loaded = await appraiser.loadGemData();
+  if (!loaded) {
+    // 宝石データがないと全てクズ石になり図鑑も空になるため、知らせて再読み込みしてもらう
+    showCustomAlert('宝石データ（gem.json）の読み込みに失敗しました。<br>通信状態を確認して、OKを押して再読み込みしてください。', () => location.reload());
+    return;
+  }
   appraiser.gemData.forEach(gem => {
     zukanData[gem.id] = { ...createZukanEntry(), ref: gem };
   });
@@ -165,7 +181,7 @@ async function startApp() {
 
 btnNormalMine.addEventListener('click', () => {
   if (money < COST_MINING_RIGHT) {
-    alert("所持金が足りません。");
+    showCustomAlert("所持金が足りません。");
     return;
   }
   money -= COST_MINING_RIGHT;
@@ -191,7 +207,7 @@ btnBotayama.addEventListener('click', () => {
 
 btnHireMiner.addEventListener('click', () => {
   if (money < COST_HIRE_MINER) {
-    alert("所持金が足りません。");
+    showCustomAlert("所持金が足りません。");
     return;
   }
   money -= COST_HIRE_MINER;
