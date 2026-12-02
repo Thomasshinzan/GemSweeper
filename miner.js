@@ -9,17 +9,14 @@ export function rollStonesForSpots(spots) {
 }
 
 export class MinerGame {
-  constructor(boardEl, staminaEl, flagCountEl, onComplete) {
+  constructor(boardEl, flagCountEl, onComplete) {
     this.boardEl = boardEl;
-    this.staminaEl = staminaEl;
     this.flagCountEl = flagCountEl;
     this.onComplete = onComplete;
     this.rows = 8;
     this.cols = 8;
     this.totalGems = 10;
-    this.maxStamina = 20;
-    
-    this.stamina = this.maxStamina;
+
     this.board = [];
     this.gameOver = false;
     this.currentMode = 'dig';
@@ -33,8 +30,6 @@ export class MinerGame {
   init() {
     this.board = [];
     this.boardEl.innerHTML = '';
-    this.stamina = this.maxStamina;
-    this.staminaEl.textContent = this.stamina;
     if (this.flagCountEl) this.flagCountEl.textContent = '0';
     this.gameOver = false;
     this.notified = false;
@@ -81,9 +76,14 @@ export class MinerGame {
   handleCellClick(r, c) {
     const cellData = this.board[r][c];
 
-    // 確保（旗）はスタミナを消費しないので、ツルハシが尽きた後でも操作できる
     if (this.currentMode === 'flag') {
       if (!cellData.isOpen) {
+        if (!cellData.isFlagged) {
+          // 旗は宝石スポットの数（10枚）まで。全マスに旗を立てて稼ぐことはできない
+          let flags = 0;
+          for (const row of this.board) for (const cell of row) if (cell.isFlagged) flags++;
+          if (flags >= this.totalGems) return;
+        }
         cellData.isFlagged = !cellData.isFlagged;
         this.render();
       }
@@ -93,20 +93,14 @@ export class MinerGame {
     if (this.gameOver) return;
     if (cellData.isOpen || cellData.isFlagged) return;
 
-    this.stamina--;
-    this.staminaEl.textContent = this.stamina;
-
+    // 掘るのは通常のマインスイーパーと同じく無制限
     if (cellData.isGem) {
-      cellData.isOpen = true; 
+      cellData.isOpen = true;
     } else {
       this.openCell(r, c);
     }
 
     this.render();
-
-    if (this.stamina <= 0) {
-      this.gameOver = true;
-    }
   }
 
   openCell(r, c) {

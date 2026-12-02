@@ -1,4 +1,4 @@
-import { MinerGame, rollStonesForSpots } from './miner.js?v=2';
+import { MinerGame, rollStonesForSpots } from './miner.js?v=3';
 import { Appraiser } from './appraiser.js';
 
 let money = 15000; 
@@ -66,7 +66,6 @@ function onMiningComplete() {
 const appraiser = new Appraiser();
 const miner = new MinerGame(
   document.getElementById('board'),
-  document.getElementById('stamina'),
   document.getElementById('flag-count'),
   onMiningComplete
 );
