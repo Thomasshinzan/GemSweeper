@@ -73,7 +73,8 @@ export class Appraiser {
       price: finalPrice,
       name: matchedGem ? matchedGem.name : 'クズ石',
       isKuzu: !matchedGem,
-      id: matchedGem ? matchedGem.id : null
+      id: matchedGem ? matchedGem.id : null,
+      rarity: matchedGem ? matchedGem.rarity : null
     };
   }
 }

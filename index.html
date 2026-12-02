@@ -51,7 +51,9 @@
     .focus-gem.kuzu-focus { border-radius: 15px; background-image: none !important; box-shadow: inset 3px 3px 10px rgba(0,0,0,0.6), 5px 5px 15px rgba(0,0,0,0.5) !important; }
 
     #zukan-progress { color: #c4b5a2; font-size: 1.1rem; margin-bottom: 10px; }
-    #zukan-list-container { max-height: 45vh; overflow-y: auto; overscroll-behavior: contain; margin-bottom: 20px; text-align: left; }
+    #zukan-screen.active { display: flex; flex-direction: column; height: 100dvh; box-sizing: border-box; }
+    #zukan-list-container { flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; text-align: left; }
+    #zukan-bottom-bar { display: flex; justify-content: space-between; align-items: center; margin-top: 12px; }
     .rarity-section { border: 4px solid #3a2e24; border-radius: 10px; padding: 15px; box-shadow: inset 0 0 30px rgba(0,0,0,1), 0 5px 15px rgba(0,0,0,0.5); margin-bottom: 15px; }
     .section-Legendary { background: radial-gradient(circle at 50% 50%, #461857 0%, #15051a 100%); border-color: #5e2373; }
     .section-Epic { background: radial-gradient(circle at 50% 50%, #521016 0%, #1a0507 100%); border-color: #6e151e; }
@@ -153,12 +155,12 @@
     <div id="zukan-progress">収集率: 0 / 141</div>
     <div id="zukan-list-container"></div>
     
-    <div style="margin-top: 20px;">
+    <div id="zukan-bottom-bar">
+      <button id="reset-data-btn" style="background-color:#c0392b; border: 1px solid #8c251b;">🚨 データをリセット</button>
       <button id="zukan-back-btn" style="background-color:#555; border: 1px solid #777;">元の画面に戻る</button>
-      <button id="reset-data-btn" style="background-color:#c0392b; margin-left: 10px; border: 1px solid #8c251b;">🚨 データをリセット</button>
     </div>
   </div>
 
-  <script type="module" src="main.js?v=4"></script>
+  <script type="module" src="main.js?v=5"></script>
 </body>
 </html>

@@ -1,5 +1,5 @@
 import { MinerGame, rollStonesForSpots } from './miner.js?v=3';
-import { Appraiser } from './appraiser.js';
+import { Appraiser } from './appraiser.js?v=1';
 import { RARITY_ORDER, rarityColor, createZukanEntry, recordAppraisal, pickLegacyZukan } from './zukanStore.js?v=1';
 
 // セーブは Gem Sweeper 専用キーを使う。旧キー rgbMiner_* は RGB GemStone Museum と
@@ -86,6 +86,9 @@ function updateMoneyDisplay() {
 function showScreen(screenEl) {
   document.querySelectorAll('.screen').forEach(el => el.classList.remove('active'));
   screenEl.classList.add('active');
+  // 図鑑画面では上部の所持金・図鑑ボタンのバーは不要なので隠す
+  const header = document.getElementById('header');
+  if (header) header.style.display = (screenEl === screenZukan) ? 'none' : 'flex';
 }
 
 function saveData() {
@@ -393,8 +396,11 @@ function setupAppraisalRoom(gemCount) {
         focusVisual.className = 'focus-gem kuzu-focus';
       }
       
-      // 💡 名前の表示（Newバッジ付き）
+      // 💡 名前の表示（レアリティタグ・Newバッジ付き）
       let nameHtml = gemResult.name;
+      if (!gemResult.isKuzu && gemResult.rarity) {
+        nameHtml = `<span style="color:${rarityColor(gemResult.rarity)}; margin-right:8px;">[${gemResult.rarity}]</span>` + nameHtml;
+      }
       if (isNew) {
         nameHtml += `<span class="badge-new">New!!</span>`;
       }
