@@ -1,3 +1,6 @@
+// クズ石の単価（2026-12-02: 10 → 30。下振れランの救済が目的で、平均収入への影響は小さい）
+const KUZU_BASE_PRICE = 30;
+
 const RARITY_RATE = {
   "Common": 1.0,
   "Uncommon": 1.25,
@@ -74,7 +77,7 @@ export class Appraiser {
 
       finalPrice = Math.floor(base * cRate * rRate * pRate * lRate);
     } else {
-      finalPrice = Math.floor(10 * parseFloat(carat) * (0.5 + clarity * 0.1));
+      finalPrice = Math.floor(KUZU_BASE_PRICE * parseFloat(carat) * (0.5 + clarity * 0.1));
     }
 
     return {

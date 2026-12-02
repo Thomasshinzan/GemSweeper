@@ -1,5 +1,5 @@
 import { MinerGame, rollStonesForSpots } from './miner.js?v=4';
-import { Appraiser } from './appraiser.js?v=2';
+import { Appraiser } from './appraiser.js?v=3';
 import { RARITY_ORDER, rarityColor, createZukanEntry, recordAppraisal, pickLegacyZukan } from './zukanStore.js?v=1';
 
 // セーブは Gem Sweeper 専用キーを使う。旧キー rgbMiner_* は RGB GemStone Museum と
