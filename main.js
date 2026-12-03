@@ -20,6 +20,7 @@ let isBotayamaMode = false;
 let isHiredMode = false; 
 
 const moneyDisplay = document.getElementById('money-display');
+const startMoneyDisplay = document.getElementById('start-money-display');
 const screenMining = document.getElementById('mining-screen');
 const screenAppraisal = document.getElementById('appraisal-screen');
 const screenZukan = document.getElementById('zukan-screen'); 
@@ -34,7 +35,8 @@ const btnHireMiner = document.getElementById('btn-hire-miner');
 
 const btnGotoAppraisal = document.getElementById('goto-appraisal-btn');
 const btnSellReturn = document.getElementById('sell-return-btn');
-const btnNavZukan = document.getElementById('nav-zukan-btn'); 
+const btnNavZukan = document.getElementById('nav-zukan-btn');
+const btnStartZukan = document.getElementById('start-zukan-btn');
 const btnZukanBack = document.getElementById('zukan-back-btn'); 
 const btnResetData = document.getElementById('reset-data-btn'); 
 
@@ -92,14 +94,23 @@ const miner = new MinerGame(
 
 function updateMoneyDisplay() {
   moneyDisplay.textContent = money.toLocaleString();
+  if (startMoneyDisplay) startMoneyDisplay.textContent = money.toLocaleString();
+}
+
+// 上部バー（所持金・図鑑ボタン）は、スタート画面と図鑑画面では隠す。
+// スタート画面にはタイトル・図鑑ボタン・所持金を縦に並べているため。
+function refreshHeader() {
+  const header = document.getElementById('header');
+  if (!header) return;
+  const onZukan = screenZukan.classList.contains('active');
+  const onStart = screenMining.classList.contains('active') && miningArea.style.display === 'none';
+  header.style.display = (!onZukan && !onStart) ? 'flex' : 'none';
 }
 
 function showScreen(screenEl) {
   document.querySelectorAll('.screen').forEach(el => el.classList.remove('active'));
   screenEl.classList.add('active');
-  // 図鑑画面では上部の所持金・図鑑ボタンのバーは不要なので隠す
-  const header = document.getElementById('header');
-  if (header) header.style.display = (screenEl === screenZukan) ? 'none' : 'flex';
+  refreshHeader();
 }
 
 function saveData() {
@@ -175,8 +186,9 @@ async function startApp() {
     zukanData[gem.id] = { ...createZukanEntry(), ref: gem };
   });
   
-  loadSaveData(); 
+  loadSaveData();
   updateMoneyDisplay();
+  refreshHeader();
 }
 
 btnNormalMine.addEventListener('click', () => {
@@ -193,6 +205,7 @@ btnNormalMine.addEventListener('click', () => {
   updateMoneyDisplay();
   startOverlay.style.display = 'none';
   miningArea.style.display = 'block';
+  refreshHeader();
   miner.init();
 });
 
@@ -202,6 +215,7 @@ btnBotayama.addEventListener('click', () => {
   mineTitle.textContent = "ボタ山（廃鉱）";
   startOverlay.style.display = 'none';
   miningArea.style.display = 'block';
+  refreshHeader();
   miner.init();
 });
 
@@ -228,11 +242,14 @@ btnGotoAppraisal.addEventListener('click', () => {
   showScreen(screenAppraisal);
 });
 
-btnNavZukan.addEventListener('click', () => {
+function openZukan() {
   previousScreen = document.querySelector('.screen.active');
   renderZukan();
   showScreen(screenZukan);
-});
+}
+
+btnNavZukan.addEventListener('click', openZukan);
+if (btnStartZukan) btnStartZukan.addEventListener('click', openZukan);
 
 btnZukanBack.addEventListener('click', () => {
   if (previousScreen) showScreen(previousScreen);

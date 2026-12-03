@@ -18,6 +18,8 @@
     #nav-zukan-btn { padding: 8px 15px; font-size: 1rem; background-color: #555; color: #fff; border: 1px solid #777; }
 
     #start-overlay { margin-top: 30px; }
+    #game-title { font-size: 2.2rem; color: #ffd700; margin: 0 0 5px; letter-spacing: 2px; text-shadow: 2px 2px 4px #000; }
+    .start-money { font-size: 1.5rem; font-weight: bold; color: #ffd700; margin-top: 25px; }
     .mine-selection-list { display: flex; flex-direction: column; gap: 15px; align-items: center; margin-top: 30px; }
     .mine-btn { font-size: 1.2rem; padding: 15px 30px; width: 300px; text-align: left; }
     
@@ -107,19 +109,22 @@
     </div>
   </div>
 
-  <div id="header">
+  <div id="header" style="display: none;">
     <div class="header-money">💰 所持金: <span id="money-display">15,000</span> G</div>
     <button id="nav-zukan-btn">📖 図鑑</button>
   </div>
 
   <div id="mining-screen" class="screen active">
     <div id="start-overlay">
+      <h1 id="game-title">💎 Gem Sweeper</h1>
       <h2 id="mine-title">採掘先を選択してください</h2>
       <div class="mine-selection-list">
         <button id="btn-normal-mine" class="mine-btn">⛏️ 通常鉱山 (5,000 G)</button>
         <button id="btn-botayama" class="mine-btn" style="background-color: #777;">⛰️ 廃鉱のボタ山 (無料)</button>
         <button id="btn-hire-miner" class="mine-btn" style="background-color: #6a4e23; margin-top: 15px;">🧑‍🏭 職人を雇う (10,000 G)</button>
+        <button id="start-zukan-btn" class="mine-btn" style="background-color: #555; color: #fff; border: 1px solid #777;">📖 宝石図鑑</button>
       </div>
+      <div class="start-money">💰 所持金: <span id="start-money-display">15,000</span> G</div>
     </div>
 
     <div id="mining-area" style="display: none;">
@@ -164,6 +169,6 @@
     </div>
   </div>
 
-  <script type="module" src="main.js?v=7"></script>
+  <script type="module" src="main.js?v=8"></script>
 </body>
 </html>
